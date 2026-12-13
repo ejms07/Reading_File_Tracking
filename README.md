@@ -5,7 +5,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10+-0078D4?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
 [![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-2.1-green)](https://github.com)
+[![Version](https://img.shields.io/badge/Version-2.2.1-green)](https://github.com/ejms07/Reading_File_Tracking/releases/latest)
 
 ---
 
@@ -616,7 +616,7 @@ If you find this project helpful, please consider:
 
 **Made with ❤️ by Ernesto J. Martinez-Santiago**
 
-*Reading File Tracker v2.1 - Modern Compliance Management*
+*Reading File Tracker v2.2.1 - Modern Compliance Management*
 
 [⬆ back to top](#-reading-file-tracker)
 

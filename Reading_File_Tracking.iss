@@ -2,7 +2,7 @@
   #define Arch "x64"
 #endif
 #ifndef AppVersion
-  #define AppVersion "2.2.0"
+  #define AppVersion "2.2.1"
 #endif
 #define AppName "Reading File Tracker"
 #define Publisher "Ernesto J. Martinez-Santiago"

@@ -36,14 +36,12 @@ Reading File Tracker is a modern desktop application designed to help you manage
 
 ## 🔧 Installation
 
-### Step 1: Download & Setup
+### Step 1: Download & Install
 
-1. Download `Reading_File_Tracker.exe`
-2. Create a folder: `C:\Reading_File_Tracker\`
-3. Copy the executable into this folder
-4. Double-click to launch
-
-✨ **That's it!** No installation wizard required.
+1. Open the [latest GitHub Release](https://github.com/ejms07/Reading_File_Tracking/releases/latest)
+2. Download the Windows installer from the release assets
+3. Run the downloaded installer and follow the setup prompts
+4. Launch Reading File Tracker from the Start menu or the desktop shortcut, if one was created
 
 ### Step 2: First Launch
 
@@ -482,7 +480,7 @@ For issues or questions:
 | Component | Details |
 |-----------|---------|
 | **App Name** | Reading File Tracker |
-| **Version** | 2.1 |
+| **Version** | 2.2.1 |
 | **Platform** | Windows 10+ (64-bit) |
 | **Framework** | .NET 8 |
 | **Database** | SQLite |
@@ -583,8 +581,8 @@ This application is actively maintained. Check for updates:
 
 ---
 
-**Last Updated**: January 2026  
-**Created for**: Reading File Tracker v2.1
+**Last Updated**: December 2026  
+**Created for**: Reading File Tracker v2.2.1
 **Maintained by**: Ernst Martinez
 
 ---

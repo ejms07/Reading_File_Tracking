@@ -1,6 +1,5 @@
 using System.Windows;
 using System.Diagnostics;
-using System.IO;
 
 namespace Reading_File_Tracking.Views
 {
@@ -55,42 +54,5 @@ namespace Reading_File_Tracking.Views
             this.Close();
         }
 
-        private void About_Click(object sender, RoutedEventArgs e)
-        {
-            var aboutWindow = new AboutWindow();
-            aboutWindow.ShowDialog();
-        }
-
-        private void Help_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                var appPath = AppDomain.CurrentDomain.BaseDirectory;
-                var helpFile = System.IO.Path.Combine(appPath, "Reading_File_Tracker_User_Guide.html");
-
-                if (!System.IO.File.Exists(helpFile))
-                {
-                    helpFile = "Reading_File_Tracker_User_Guide.html";
-                }
-
-                if (System.IO.File.Exists(helpFile))
-                {
-                    System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                    {
-                        FileName = helpFile,
-                        UseShellExecute = true
-                    });
-                }
-                else
-                {
-                    MessageBox.Show("User guide file not found. Please ensure 'Reading_File_Tracker_User_Guide.html' is in the application folder.", 
-                        "Help File Not Found", MessageBoxButton.OK, MessageBoxImage.Information);
-                }
-            }
-            catch (Exception ex)
-            {
-                MessageBox.Show($"Error opening help file: {ex.Message}", "Error", MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-        }
     }
 }
