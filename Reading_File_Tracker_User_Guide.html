@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Reading File Tracker - User Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #242424;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            background-color: white;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        h1, h2, h3 {
+            color: #0078D4;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #0078D4;
+            padding-bottom: 20px;
+        }
+
+        h2 {
+            font-size: 1.8em;
+            border-left: 4px solid #0078D4;
+            padding-left: 15px;
+        }
+
+        h3 {
+            font-size: 1.3em;
+            color: #444;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 30px 0;
+        }
+
+        p, li {
+            font-size: 1em;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .toc {
+            background-color: #f0f7ff;
+            border: 2px solid #0078D4;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 30px 0;
+        }
+
+        .toc ol {
+            margin-left: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background-color: #fafafa;
+        }
+
+        th {
+            background-color: #0078D4;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .highlight {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .tip {
+            background-color: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .important {
+            background-color: #e7f3ff;
+            border-left: 4px solid #0078D4;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        code {
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 2px 6px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9em;
+        }
+
+        blockquote {
+            border-left: 4px solid #0078D4;
+            padding-left: 20px;
+            margin: 20px 0;
+            color: #666;
+            font-size: 1.1em;
+            font-style: italic;
+        }
+
+        .section {
+            margin: 30px 0;
+        }
+
+        footer {
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+        }
+
+        @media print {
+            body {
+                background-color: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📚 Reading File Tracker - User Guide</h1>
+        <p class="subtitle">A Modern Solution for Crew Member Reading Compliance Management</p>
+
+        <hr>
+
+        <div class="section">
+            <h2>🚀 Quick Start</h2>
+
+            <h3>What is Reading File Tracker?</h3>
+            <p>Reading File Tracker is a modern desktop application designed to help you manage and monitor crew member reading compliance. Track reading progress, manage documents, and require quarterly review sign-offs—all with an intuitive, user-friendly interface.</p>
+
+            <h3>System Requirements</h3>
+            <ul>
+                <li><strong>OS</strong>: Windows 10 or later (64-bit)</li>
+                <li><strong>RAM</strong>: 512 MB minimum (1 GB recommended)</li>
+                <li><strong>Disk Space</strong>: 100 MB</li>
+                <li><strong>Display</strong>: 1024×768 or higher</li>
+            </ul>
+            <p class="tip">✅ <strong>No additional software required!</strong> The app includes everything you need.</p>
+        </div>
+
+        <div class="section">
+            <h2>📖 Table of Contents</h2>
+            <div class="toc">
+                <ol>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#getting-started">Getting Started</a></li>
+                    <li><a href="#main-window">Main Window</a></li>
+                    <li><a href="#crew-view">Crew View</a></li>
+                    <li><a href="#quarterly-review">Quarterly Review Sign-Off System</a></li>
+                    <li><a href="#admin-panel">Admin Panel</a></li>
+                    <li><a href="#file-management">File Management</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                    <li><a href="#security">Security & Passwords</a></li>
+                    <li><a href="#interface">Understanding the Interface</a></li>
+                    <li><a href="#faq">Frequently Asked Questions</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="section" id="installation">
+            <h2>🔧 Installation</h2>
+
+            <h3>Step 1: Download & Setup</h3>
+            <ol>
+                <li>Download <code>Reading_File_Tracker.exe</code></li>
+                <li>Create a folder: <code>C:\Reading_File_Tracker\</code></li>
+                <li>Copy the executable and <code>Reading_File_Tracker_User_Guide.html</code> into this folder</li>
+                <li>Double-click to launch</li>
+            </ol>
+            <p class="tip">✨ <strong>That's it!</strong> No installation wizard required.</p>
+
+            <h3>Step 2: First Launch</h3>
+            <p>On first run:</p>
+            <ul>
+                <li>✓ Database (<code>ReadingTracker.db</code>) is created automatically</li>
+                <li>✓ Home screen appears</li>
+                <li>✓ You're ready to get started!</li>
+            </ul>
+        </div>
+
+        <div class="section" id="getting-started">
+            <h2>🎯 Getting Started</h2>
+
+            <h3>Default Admin Password</h3>
+            <div class="warning">
+                <strong>⚠️ Default Password:</strong> <code>admin123</code><br>
+                <strong>IMPORTANT:</strong> Change this password immediately after first login!
+            </div>
+
+            <h3>Home Screen Navigation</h3>
+            <p>The main window offers two options:</p>
+            <table>
+                <tr>
+                    <th>Button</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>👥 <strong>Crew View</strong></td>
+                    <td>View and track crew member reading progress and quarterly review sign-offs</td>
+                </tr>
+                <tr>
+                    <td>⚙️ <strong>Admin Panel</strong></td>
+                    <td>Manage crew members, files, and system settings</td>
+                </tr>
+            </table>
+
+            <h3>Accessing Help & About</h3>
+            <p>Both About and Help buttons are available in the bottom-right corner of all windows:</p>
+            <ul>
+                <li><strong>ℹ About Button</strong>: Shows application information and version</li>
+                <li><strong>❓ Help Button</strong>: Opens this user guide in your browser</li>
+            </ul>
+        </div>
+
+        <div class="section" id="main-window">
+            <h2>🏠 Main Window</h2>
+
+            <h3>Overview</h3>
+            <p>The main window serves as the entry point to the application with quick access to both crew and admin functions.</p>
+
+            <h3>Features</h3>
+            <ul>
+                <li>Application logo and branding</li>
+                <li>Two main navigation buttons</li>
+                <li>About and Help buttons in bottom-right corner</li>
+            </ul>
+        </div>
+
+        <div class="section" id="crew-view">
+            <h2>👥 Crew View</h2>
+
+            <h3>Purpose</h3>
+            <p>The Crew View displays all crew members and their compliance status (file reading + quarterly review sign-offs).</p>
+
+            <h3>Interface Overview</h3>
+
+            <p><strong>Left Panel - Crew Members</strong></p>
+            <ul>
+                <li>📋 List of all crew members</li>
+                <li>🟢 <strong>Green dot</strong> = All files read AND quarterly review signed off</li>
+                <li>🔴 <strong>Red dot</strong> = Missing unread files OR missing quarterly review sign-off</li>
+                <li>🔄 "Refresh Status" button to update status</li>
+            </ul>
+
+            <p><strong>Right Panel - File Tabs</strong></p>
+            <p>Click on a crew member to see their files organized in tabs:</p>
+
+            <h4>📋 New Info Tab</h4>
+            <ul>
+                <li>Files for ongoing training or information</li>
+                <li><strong>Red background</strong> = Unread</li>
+                <li><strong>Green background</strong> = Read</li>
+                <li>Click file to mark as read or click "📂 Open" to view the actual file</li>
+            </ul>
+
+            <h4>📌 Permanent Info Tab</h4>
+            <ul>
+                <li>Permanent reading files that stay active long-term</li>
+                <li><strong>Red background</strong> = Unread</li>
+                <li><strong>Green background</strong> = Read</li>
+                <li>Same read/open functionality as New Info files</li>
+            </ul>
+
+            <h4>📋 Quarterly Review Tab</h4>
+            <p class="important">
+                <strong>NEW: Quarterly Review Sign-Off Requirement</strong><br>
+                Crew members must sign off on their quarterly review each quarter. Sign-offs are required for compliance and automatically reset each quarter.
+            </p>
+            <ul>
+                <li>Fiscal year quarters: Q1 (Oct-Dec), Q2 (Jan-Mar), Q3 (Apr-Jun), Q4 (Jul-Sep)</li>
+                <li>Enter your initials and sign-off date to complete the quarterly review</li>
+                <li>Status shows if current quarter's review is signed off</li>
+                <li>Click "Save Sign-Off" to record the sign-off</li>
+            </ul>
+
+            <h3>How to Mark Files as Read</h3>
+            <ol>
+                <li>Select a crew member from the left panel</li>
+                <li>Click on the "New Info" or "Permanent Info" tab</li>
+                <li>Locate the unread file (red background)</li>
+                <li>Click the file card or "Mark as Read" button</li>
+                <li>File background turns green</li>
+                <li>Crew member status updates automatically</li>
+            </ol>
+
+            <h3>How to Sign Off on Quarterly Review</h3>
+            <ol>
+                <li>Select a crew member from the left panel</li>
+                <li>Click the "Quarterly Review" tab</li>
+                <li>Enter your initials (2-5 characters)</li>
+                <li>Select the sign-off date (typically today's date)</li>
+                <li>Click "Save Sign-Off"</li>
+                <li>Success message appears with quarter and fiscal year information</li>
+                <li>Crew member status updates to green (if all files are also read)</li>
+            </ol>
+
+            <p class="important">
+                <strong>Important:</strong> Quarterly sign-offs must be completed each quarter. When a new quarter begins, the previous quarter's sign-off automatically expires and a new sign-off is required for the current quarter.
+            </p>
+
+            <h3>Quick Tips</h3>
+            <ul>
+                <li>🔄 Click "Refresh Status" to sync latest changes from other users</li>
+                <li>📂 Click "📂 Open" button to view the actual file in your default application</li>
+                <li>💾 All changes save automatically to the database</li>
+                <li>🟢 Red status means either unread files or missing current quarter's sign-off (or both)</li>
+            </ul>
+        </div>
+
+        <div class="section" id="quarterly-review">
+            <h2>📋 Quarterly Review Sign-Off System</h2>
+
+            <h3>Overview</h3>
+            <p>The Quarterly Review Sign-Off system ensures crew members complete required compliance reviews on a quarterly basis aligned with the fiscal year (October through September).</p>
+
+            <h3>Fiscal Year Schedule</h3>
+            <table>
+                <tr>
+                    <th>Quarter</th>
+                    <th>Months</th>
+                    <th>Sign-Off Deadline</th>
+                </tr>
+                <tr>
+                    <td><strong>Q1</strong></td>
+                    <td>October - December</td>
+                    <td>By December 31</td>
+                </tr>
+                <tr>
+                    <td><strong>Q2</strong></td>
+                    <td>January - March</td>
+                    <td>By March 31</td>
+                </tr>
+                <tr>
+                    <td><strong>Q3</strong></td>
+                    <td>April - June</td>
+                    <td>By June 30</td>
+                </tr>
+                <tr>
+                    <td><strong>Q4</strong></td>
+                    <td>July - September</td>
+                    <td>By September 30</td>
+                </tr>
+            </table>
+
+            <h3>How It Works</h3>
+            <p><strong>Automatic Quarterly Reset:</strong></p>
+            <ul>
+                <li>Sign-offs are tied to the current fiscal quarter</li>
+                <li>When a new quarter begins, previous quarter's sign-offs automatically expire</li>
+                <li>Crew members show red status until they sign off for the new quarter</li>
+                <li>No database reset needed—system calculates quarters automatically based on date</li>
+            </ul>
+
+            <p><strong>Sign-Off Validation:</strong></p>
+            <ul>
+                <li>Only sign-offs dated within the current fiscal quarter are considered valid</li>
+                <li>A sign-off from last quarter won't satisfy the current quarter requirement</li>
+                <li>System automatically detects when new quarter begins</li>
+            </ul>
+
+            <h3>Why Quarterly Reviews?</h3>
+            <ul>
+                <li>Ensures regular compliance and awareness</li>
+                <li>Provides documented proof of crew member review completion</li>
+                <li>Aligns with organizational fiscal year planning</li>
+                <li>Helps track crew member accountability over time</li>
+            </ul>
+
+            <h3>Delinquent Tracking</h3>
+            <p>Crew members who haven't signed off for the current quarter will:</p>
+            <ul>
+                <li>Display with 🔴 red status in the crew list</li>
+                <li>Appear in delinquent reports</li>
+                <li>Show as "Missing Quarterly Sign-Off: YES" in reports</li>
+            </ul>
+        </div>
+
+        <div class="section" id="admin-panel">
+            <h2>⚙️ Admin Panel</h2>
+
+            <h3>Accessing Admin Panel</h3>
+            <ol>
+                <li>From Main Window: Click <strong>⚙️ Admin Panel</strong></li>
+                <li>Enter admin password when prompted</li>
+                <li>You're now in Admin Panel</li>
+            </ol>
+
+            <h3>Admin Panel Features</h3>
+
+            <h4>👥 Crew Members Section</h4>
+            <p><strong>Add Crew Member</strong></p>
+            <ol>
+                <li>Type member name in text field</li>
+                <li>Click "➕ Add Member"</li>
+                <li>Member appears in list immediately</li>
+            </ol>
+
+            <p><strong>Remove Crew Member</strong></p>
+            <ol>
+                <li>Select member from list</li>
+                <li>Click "❌ Remove"</li>
+                <li>Confirm deletion</li>
+                <li>All associated records deleted</li>
+            </ol>
+
+            <h4>📄 Reading Files Section</h4>
+            <p>Two tabs for file management:</p>
+
+            <p><strong>📋 New Info Files</strong></p>
+            <p>Purpose: Files for ongoing training or information</p>
+            <p>Add Files:</p>
+            <ol>
+                <li>Click "📁 Add Files" to select individual files</li>
+                <li>Click "📂 Folder" to add entire folder</li>
+                <li>Files appear in list and auto-assign to all crew members</li>
+            </ol>
+            <p>Remove Files:</p>
+            <ol>
+                <li>Select file from list</li>
+                <li>Click "❌ Remove"</li>
+                <li>Confirm deletion</li>
+                <li>File removed from all crew members</li>
+            </ol>
+
+            <p><strong>📌 Permanent Info Files</strong></p>
+            <p>Purpose: Required reading that stays active long-term</p>
+            <p>Add/Remove: Same as New Info Files</p>
+
+            <h4>🔐 Security Section</h4>
+            <p><strong>Change Admin Password</strong></p>
+            <ol>
+                <li>Navigate to bottom of admin panel</li>
+                <li>Enter your new password</li>
+                <li>Click "✓ Update"</li>
+                <li>New password takes effect immediately</li>
+            </ol>
+
+            <h4>🎓 Academics Tracking Section</h4>
+            <p><strong>Managing Academics Requirements</strong></p>
+            <p>The Academics Tracking section allows ASOs to manage individual crew member academics compliance:</p>
+            <ol>
+                <li>Scroll to "🎓 Academics Tracking" section in Admin Panel</li>
+                <li>Each crew member is listed with a checkbox</li>
+                <li>Check the box to mark a crew member as needing academics</li>
+                <li>The crew member's name will turn red in Crew View</li>
+                <li>A warning message will display when crew member selects their name</li>
+            </ol>
+            <p><strong>When Academics is Cleared</strong></p>
+            <ol>
+                <li>Once crew member completes their academics requirements</li>
+                <li>Uncheck the box next to their name</li>
+                <li>Their status returns to normal in Crew View</li>
+            </ol>
+            <p><strong>Academics in Delinquent Report</strong></p>
+            <p>When generating the delinquent report:</p>
+            <ul>
+                <li>Crew members marked as needing academics will appear in the report</li>
+                <li>Report shows "Needs Academics: YES" status for each crew member</li>
+                <li>Helps track all compliance requirements in one place</li>
+            </ul>
+
+            <h4>📊 Reports Section</h4>
+            <p><strong>Generate Delinquent Report</strong></p>
+            <ol>
+                <li>Scroll to "Reports" section at bottom</li>
+                <li>Click "📋 Generate Delinquent Report"</li>
+                <li>Report shows crew members with:</li>
+                <ul>
+                    <li>Unread files (count and details)</li>
+                    <li>Missing quarterly sign-offs (YES/NO status)</li>
+                    <li>Pending academics requirements (YES/NO status)</li>
+                    <li>Last sign-off dates</li>
+                </ul>
+                <li>Report saves to Desktop as text file</li>
+                <li>Option to open report in text editor</li>
+            </ol>
+        </div>
+
+        <div class="section" id="file-management">
+            <h2>📁 File Management</h2>
+
+            <h3>Supported File Types</h3>
+            <ul>
+                <li>📄 PDF documents</li>
+                <li>📊 Excel spreadsheets</li>
+                <li>📝 Word documents</li>
+                <li>🖼️ Images</li>
+                <li>📹 Videos</li>
+                <li>Any file format your system can open</li>
+            </ul>
+
+            <h3>How Files Work</h3>
+            <ol>
+                <li><strong>Admin adds files</strong> via Admin Panel</li>
+                <li><strong>System auto-assigns</strong> to all crew members</li>
+                <li><strong>Crew members access</strong> via Crew View</li>
+                <li><strong>Clicking "Open"</strong> launches the file in default program</li>
+                <li><strong>Status tracked</strong> automatically (read/unread)</li>
+            </ol>
+
+            <h3>File Organization</h3>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Behavior</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><strong>New Info</strong></td>
+                    <td>Never resets</td>
+                    <td>New policies, training materials, updates</td>
+                </tr>
+                <tr>
+                    <td><strong>Permanent</strong></td>
+                    <td>Always available</td>
+                    <td>Core procedures, standards, guidelines</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="reports">
+            <h2>📊 Reports</h2>
+
+            <h3>Generating Reports</h3>
+            <ol>
+                <li>Go to <strong>Admin Panel</strong></li>
+                <li>Scroll to bottom → <strong>"Reports"</strong> section</li>
+                <li>Click <strong>"📋 Generate Delinquent Report"</strong></li>
+                <li>Report generates and displays in a text file</li>
+            </ol>
+
+            <h3>Report Information</h3>
+            <p>Each crew member in the report shows:</p>
+            <ul>
+                <li>👤 Crew member name</li>
+                <li>📄 Unread file count</li>
+                <li>📋 Quarterly sign-off status (YES/NO if missing current quarter)</li>
+                <li>📅 Last quarterly sign-off date</li>
+                <li>📅 Last file read date</li>
+                <li>📂 Category of last read file</li>
+                <li>📋 List of unread files by category</li>
+            </ul>
+
+            <h3>Using Report Data</h3>
+            <ul>
+                <li>Follow up with crew members on unread materials</li>
+                <li>Identify who hasn't completed quarterly sign-off</li>
+                <li>Track compliance metrics over time</li>
+                <li>Document accountability for audits</li>
+                <li>Identify training gaps</li>
+            </ul>
+
+            <p class="important">
+                <strong>Note:</strong> Crew members appear in the delinquent report if they have EITHER unread files OR missing quarterly sign-offs (or both).
+            </p>
+        </div>
+
+        <div class="section" id="security">
+            <h2>🔐 Security & Passwords</h2>
+
+            <h3>Changing Admin Password</h3>
+            <ol>
+                <li>Go to <strong>Admin Panel</strong></li>
+                <li>Scroll to bottom → <strong>"Change Admin Password"</strong> section</li>
+                <li>Enter new password</li>
+                <li>Click <strong>"✓ Update"</strong></li>
+                <li>New password takes effect immediately</li>
+            </ol>
+
+            <h3>Password Best Practices</h3>
+            <ul>
+                <li>✅ Use a strong password (12+ characters)</li>
+                <li>✅ Mix uppercase, lowercase, numbers, symbols</li>
+                <li>✅ Avoid dictionary words</li>
+                <li>✅ Store securely (password manager recommended)</li>
+                <li>✅ Don't share with unauthorized users</li>
+                <li>✅ Change regularly (at least quarterly)</li>
+            </ul>
+
+            <h3>Password Reset</h3>
+            <p>If you forget the password:</p>
+            <ol>
+                <li><strong>Option 1:</strong> Contact your system administrator</li>
+                <li><strong>Option 2:</strong> Delete <code>ReadingTracker.db</code> and restart (⚠️ loses all data)</li>
+                <li><strong>Option 3:</strong> Restore from backup</li>
+            </ol>
+        </div>
+
+        <div class="section" id="interface">
+            <h2>🎨 Understanding the Interface</h2>
+
+            <h3>Color Indicators</h3>
+            <table>
+                <tr>
+                    <th>Color</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td>🔵 Blue</td>
+                    <td>Primary actions, links, headers</td>
+                </tr>
+                <tr>
+                    <td>🟢 Green</td>
+                    <td>Positive, success, read files, completed review</td>
+                </tr>
+                <tr>
+                    <td>🔴 Red</td>
+                    <td>Danger, unread files, missing review, needs action</td>
+                </tr>
+                <tr>
+                    <td>⚠️ Yellow</td>
+                    <td>Warnings, important info</td>
+                </tr>
+            </table>
+
+            <h3>Status Indicators</h3>
+            <table>
+                <tr>
+                    <th>Indicator</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td>🟢 Green dot</td>
+                    <td>All files read AND quarterly review signed off for current quarter</td>
+                </tr>
+                <tr>
+                    <td>🔴 Red dot</td>
+                    <td>Unread files pending OR missing current quarter's sign-off (or both)</td>
+                </tr>
+                <tr>
+                    <td>✓ Checkmark</td>
+                    <td>Confirmed/completed action</td>
+                </tr>
+                <tr>
+                    <td>⚠️ Warning icon</td>
+                    <td>Requires attention or action needed</td>
+                </tr>
+            </table>
+
+            <h3>Common Buttons & Actions</h3>
+            <table>
+                <tr>
+                    <th>Icon/Label</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>📁</td>
+                    <td>Add files</td>
+                </tr>
+                <tr>
+                    <td>📂</td>
+                    <td>Open file or browse folder</td>
+                </tr>
+                <tr>
+                    <td>❌</td>
+                    <td>Delete/remove item</td>
+                </tr>
+                <tr>
+                    <td>✓</td>
+                    <td>Confirm/save/update</td>
+                </tr>
+                <tr>
+                    <td>🔄</td>
+                    <td>Refresh/reload data</td>
+                </tr>
+                <tr>
+                    <td>ℹ</td>
+                    <td>About - application information</td>
+                </tr>
+                <tr>
+                    <td>❓</td>
+                    <td>Help - open this user guide</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="faq">
+            <h2>❓ Frequently Asked Questions</h2>
+
+            <h3>Q: How often does the database save?</h3>
+            <p><strong>A:</strong> Every time you perform an action (add file, mark read, sign off, etc.), changes are saved immediately to the database. No manual save required!</p>
+
+            <h3>Q: Can I backup my data?</h3>
+            <p><strong>A:</strong> Yes! Copy the <code>ReadingTracker.db</code> file from your application folder to a secure location. This contains all crew members, files, readings, and sign-off records.</p>
+
+            <h3>Q: What happens when I delete a crew member?</h3>
+            <p><strong>A:</strong> All their reading records and quarterly sign-off records are deleted permanently. The files remain available for other crew members. Consider backing up first!</p>
+
+            <h3>Q: Can crew members be in multiple categories?</h3>
+            <p><strong>A:</strong> No. Each crew member has access to all files in all categories simultaneously. Files are not category-restricted by crew.</p>
+
+            <h3>Q: What if I forget the admin password?</h3>
+            <p><strong>A:</strong> You can delete <code>ReadingTracker.db</code> to reset (this will delete all data), or restore from a backup. No backdoor reset available for security reasons.</p>
+
+            <h3>Q: Can the application be used on a network?</h3>
+            <p><strong>A:</strong> The current version is designed for single-user desktop use. The database file can be placed on a shared network drive, but concurrent access by multiple users may cause conflicts.</p>
+
+            <h3>Q: How do quarterly reviews work?</h3>
+            <p><strong>A:</strong> Crew members must sign off on their quarterly review each quarter. The fiscal year is October-September, divided into 4 quarters:
+            <ul>
+                <li>Q1: October - December</li>
+                <li>Q2: January - March</li>
+                <li>Q3: April - June</li>
+                <li>Q4: July - September</li>
+            </ul>
+            Sign-offs automatically reset when a new quarter begins, requiring new sign-offs for each quarter.</p>
+
+            <h3>Q: What if a crew member hasn't signed off this quarter?</h3>
+            <p><strong>A:</strong> They will appear with a 🔴 red status indicator in the crew list. The delinquent report shows "Missing Quarterly Sign-Off: YES" for their record. Follow up to ensure compliance.</p>
+
+            <h3>Q: Can a crew member be complete if they have unread files but signed off?</h3>
+            <p><strong>A:</strong> No. A crew member shows green status only when BOTH conditions are met:
+            <ul>
+                <li>All assigned files have been read, AND</li>
+                <li>Current quarter's quarterly review has been signed off</li>
+            </ul>
+            Missing either one results in red status.</p>
+
+            <h3>Q: Are About and Help buttons available everywhere?</h3>
+            <p><strong>A:</strong> Yes! The About (ℹ) and Help (❓) buttons are available in the bottom-right corner of:
+            <ul>
+                <li>Main Window</li>
+                <li>Admin Login Window</li>
+                <li>Crew View</li>
+                <li>Admin Panel</li>
+                <li>Donate Window</li>
+            </ul>
+            You can access help from any window without interrupting your work.</p>
+
+            <h3>Q: How often should crew members sign off?</h3>
+            <p><strong>A:</strong> Once per quarter (4 times per fiscal year). Sign-offs should be completed by the end of each quarter for compliance. The system automatically detects when a new quarter begins and requires new sign-offs.</p>
+
+            <h3>Q: Will I get notified when I add or remove items?</h3>
+            <p><strong>A:</strong> Adding and removing files and crew members now happens silently without popup notifications. The list updates immediately to reflect changes. Error messages still appear if something goes wrong.</p>
+        </div>
+
+        <hr>
+
+        <footer>
+            <p>📚 Reading File Tracker User Guide | Version 2.2</p>
+            <p>Updated to include ASO Academics Tracking System</p>
+            <p>For support or questions, contact your system administrator.</p>
+        </footer>
+    </div>
+</body>
+</html>
+
+        <hr>
+
+        <div class="section">
+            <h2>🚀 Quick Start</h2>
+
+            <h3>What is Reading File Tracker?</h3>
+            <p>Reading File Tracker is a modern desktop application designed to help you manage and monitor crew member reading compliance. Track reading progress, manage documents, and generate compliance reports—all with an intuitive, user-friendly interface.</p>
+
+            <h3>System Requirements</h3>
+            <ul>
+                <li><strong>OS</strong>: Windows 10 or later (64-bit)</li>
+                <li><strong>RAM</strong>: 512 MB minimum (1 GB recommended)</li>
+                <li><strong>Disk Space</strong>: 100 MB</li>
+                <li><strong>Display</strong>: 1024×768 or higher</li>
+            </ul>
+            <p class="tip">✅ <strong>No additional software required!</strong> The app includes everything you need.</p>
+        </div>
+
+        <div class="section">
+            <h2>📖 Table of Contents</h2>
+            <div class="toc">
+                <ol>
+                    <li><a href="#installation">Installation</a></li>
+                    <li><a href="#getting-started">Getting Started</a></li>
+                    <li><a href="#main-window">Main Window</a></li>
+                    <li><a href="#crew-view">Crew View</a></li>
+                    <li><a href="#admin-panel">Admin Panel</a></li>
+                    <li><a href="#file-management">File Management</a></li>
+                    <li><a href="#reports">Reports</a></li>
+                    <li><a href="#security">Security & Passwords</a></li>
+                    <li><a href="#interface">Understanding the Interface</a></li>
+                    <li><a href="#faq">Frequently Asked Questions</a></li>
+                </ol>
+            </div>
+        </div>
+
+        <hr>
+
+        <div class="section" id="installation">
+            <h2>🔧 Installation</h2>
+
+            <h3>Step 1: Download & Setup</h3>
+            <ol>
+                <li>Download <code>Reading_File_Tracker.exe</code></li>
+                <li>Create a folder: <code>C:\Reading_File_Tracker\</code></li>
+                <li>Copy the executable into this folder</li>
+                <li>Double-click to launch</li>
+            </ol>
+            <p class="tip">✨ <strong>That's it!</strong> No installation wizard required.</p>
+
+            <h3>Step 2: First Launch</h3>
+            <p>On first run:</p>
+            <ul>
+                <li>✓ Database (<code>ReadingTracker.db</code>) is created automatically</li>
+                <li>✓ Home screen appears</li>
+                <li>✓ You're ready to get started!</li>
+            </ul>
+        </div>
+
+        <div class="section" id="getting-started">
+            <h2>🎯 Getting Started</h2>
+
+            <h3>Default Admin Password</h3>
+            <div class="warning">
+                <strong>⚠️ Default Password:</strong> <code>admin123</code><br>
+                <strong>IMPORTANT:</strong> Change this password immediately after first login!
+            </div>
+
+            <h3>Home Screen Navigation</h3>
+            <p>The main window offers two options:</p>
+            <table>
+                <tr>
+                    <th>Button</th>
+                    <th>Purpose</th>
+                </tr>
+                <tr>
+                    <td>👥 <strong>Crew View</strong></td>
+                    <td>View and track crew member reading progress</td>
+                </tr>
+                <tr>
+                    <td>⚙️ <strong>Admin Panel</strong></td>
+                    <td>Manage crew members, files, and settings</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="crew-view">
+            <h2>👥 Crew View</h2>
+
+            <h3>Purpose</h3>
+            <p>The Crew View displays all crew members and their reading file status.</p>
+
+            <h3>Interface Overview</h3>
+            <p><strong>Left Panel - Crew Members</strong></p>
+            <ul>
+                <li>📋 List of all crew members</li>
+                <li>🟢 Green dot = All files read</li>
+                <li>🔴 Red dot = Unread files pending or missing quarterly review sign-off</li>
+                <li>🔄 "Refresh Status" button to update status</li>
+            </ul>
+
+            <p><strong>Right Panel - Reading Files</strong></p>
+            <p>Three tabs organize files by category:</p>
+
+            <h4>📋 New Info</h4>
+            <ul>
+                <li>Files that remain unread until marked</li>
+                <li><strong>Red background</strong> = Unread</li>
+                <li><strong>Green background</strong> = Read</li>
+            </ul>
+
+            <h4>📌 Permanent Info</h4>
+            <ul>
+                <li>Permanent reading files</li>
+                <li>Remain available until manually removed</li>
+            </ul>
+
+            <h4>📋 Quarterly Review</h4>
+            <ul>
+                <li>Quarterly review sign-off requirement</li>
+                <li>Required every quarter (Fiscal Year: Oct-Sep)</li>
+                <li>Sign-offs reset automatically each quarter</li>
+            </ul>
+
+            <h3>How to Mark Files as Read</h3>
+            <ol>
+                <li>Select a crew member from the left panel</li>
+                <li>Locate the unread file (red background)</li>
+                <li>Click the file card or button to mark as read</li>
+                <li>File background turns green</li>
+                <li>Status updates automatically</li>
+            </ol>
+
+            <h3>How to Sign Off on Quarterly Review</h3>
+            <ol>
+                <li>Select a crew member from the left panel</li>
+                <li>Click the "Quarterly Review" tab</li>
+                <li>Enter your initials in the Initials field</li>
+                <li>Select the sign-off date</li>
+                <li>Click "Save Sign-Off"</li>
+                <li>Crew member status updates to green</li>
+            </ol>
+
+            <h3>Quick Tips</h3>
+            <ul>
+                <li>🔄 Click "Refresh Status" to sync latest changes</li>
+                <li>📂 Click "📂 Open" button to view the actual file</li>
+                <li>💾 All changes save automatically</li>
+            </ul>
+        </div>
+
+        <div class="section" id="admin-panel">
+            <h2>⚙️ Admin Panel</h2>
+
+            <h3>Accessing Admin Panel</h3>
+            <ol>
+                <li>From Main Window: Click <strong>⚙️ Admin Panel</strong></li>
+                <li>Enter admin password when prompted</li>
+                <li>You're now in Admin Panel</li>
+            </ol>
+
+            <h3>Admin Panel Features</h3>
+
+            <h4>👥 Crew Members Section</h4>
+            <p><strong>Add Crew Member</strong></p>
+            <ol>
+                <li>Type member name in text field</li>
+                <li>Click "➕ Add Member"</li>
+                <li>Member appears in list</li>
+            </ol>
+
+            <p><strong>Remove Crew Member</strong></p>
+            <ol>
+                <li>Select member from list</li>
+                <li>Click "❌ Remove"</li>
+                <li>All associated records deleted</li>
+            </ol>
+
+            <h4>📄 Reading Files Section</h4>
+            <p>Two tabs for file management:</p>
+
+            <p><strong>📋 New Info Files</strong></p>
+            <p>Purpose: Files for ongoing training or information</p>
+            <p>Add Files:</p>
+            <ol>
+                <li>Click "📁 Add Files" to select individual files</li>
+                <li>Click "📂 Folder" to add entire folder</li>
+                <li>Files appear in list</li>
+            </ol>
+            <p>Remove Files:</p>
+            <ol>
+                <li>Select file from list</li>
+                <li>Click "❌ Remove"</li>
+                <li>File removed from all crew members</li>
+            </ol>
+
+            <p><strong>📌 Permanent Info Files</strong></p>
+            <p>Purpose: Required reading that stays active long-term</p>
+            <p>Add/Remove: Same as New Info Files</p>
+        </div>
+
+        <div class="section" id="file-management">
+            <h2>📁 File Management</h2>
+
+            <h3>Supported File Types</h3>
+            <ul>
+                <li>📄 PDF documents</li>
+                <li>📊 Excel spreadsheets</li>
+                <li>📝 Word documents</li>
+                <li>🖼️ Images</li>
+                <li>📹 Videos</li>
+                <li>Any file format your system can open</li>
+            </ul>
+
+            <h3>How Files Work</h3>
+            <ol>
+                <li><strong>Admin adds files</strong> via Admin Panel</li>
+                <li><strong>System auto-assigns</strong> to all crew members</li>
+                <li><strong>Crew members access</strong> via Crew View</li>
+                <li><strong>Clicking "Open"</strong> launches the file in default program</li>
+                <li><strong>Status tracked</strong> automatically</li>
+            </ol>
+
+            <h3>File Organization</h3>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Behavior</th>
+                    <th>Use Case</th>
+                </tr>
+                <tr>
+                    <td><strong>New Info</strong></td>
+                    <td>Never resets</td>
+                    <td>New policies, training materials</td>
+                </tr>
+                <tr>
+                    <td><strong>Permanent</strong></td>
+                    <td>Always available</td>
+                    <td>Core procedures, standards</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="reports">
+            <h2>📊 Reports</h2>
+
+            <h3>Generating Reports</h3>
+            <ol>
+                <li>Go to <strong>Admin Panel</strong></li>
+                <li>Scroll to bottom → <strong>"Reports"</strong> section</li>
+                <li>Click <strong>"📋 Generate Delinquent Report"</strong></li>
+                <li>Report displays crew members with unread files or missing quarterly sign-offs</li>
+            </ol>
+
+            <h3>Report Information</h3>
+            <ul>
+                <li>👤 Crew member names</li>
+                <li>📄 Unread file count</li>
+                <li>📋 Quarterly sign-off status</li>
+                <li>📅 Last sign-off dates</li>
+            </ul>
+
+            <h3>Using Report Data</h3>
+            <ul>
+                <li>Follow up with crew members on unread materials</li>
+                <li>Track compliance metrics</li>
+                <li>Identify training gaps</li>
+                <li>Document attendance for audits</li>
+            </ul>
+        </div>
+
+        <div class="section" id="security">
+            <h2>🔐 Security & Passwords</h2>
+
+            <h3>Changing Admin Password</h3>
+            <ol>
+                <li>Go to <strong>Admin Panel</strong></li>
+                <li>Scroll to bottom → <strong>"Change Admin Password"</strong> section</li>
+                <li>Enter new password</li>
+                <li>Click <strong>"✓ Update"</strong></li>
+                <li>New password takes effect immediately</li>
+            </ol>
+
+            <h3>Password Best Practices</h3>
+            <ul>
+                <li>✅ Use a strong password (12+ characters)</li>
+                <li>✅ Mix uppercase, lowercase, numbers, symbols</li>
+                <li>✅ Avoid dictionary words</li>
+                <li>✅ Store securely (password manager recommended)</li>
+                <li>✅ Don't share with unauthorized users</li>
+            </ul>
+
+            <h3>Password Reset</h3>
+            <p>If you forget the password:</p>
+            <ol>
+                <li><strong>Option 1:</strong> Contact your system administrator</li>
+                <li><strong>Option 2:</strong> Delete <code>ReadingTracker.db</code> and restart (loses all data)</li>
+                <li><strong>Option 3:</strong> Restore from backup</li>
+            </ol>
+        </div>
+
+        <div class="section" id="interface">
+            <h2>🎨 Understanding the Interface</h2>
+
+            <h3>Color Indicators</h3>
+            <table>
+                <tr>
+                    <th>Color</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td>🔵 Blue</td>
+                    <td>Primary actions, links</td>
+                </tr>
+                <tr>
+                    <td>🟢 Green</td>
+                    <td>Positive, success, read files, completed review</td>
+                </tr>
+                <tr>
+                    <td>🔴 Red</td>
+                    <td>Danger, unread files, missing review, remove</td>
+                </tr>
+                <tr>
+                    <td>⚠️ Yellow</td>
+                    <td>Warnings, important info</td>
+                </tr>
+            </table>
+
+            <h3>Status Indicators</h3>
+            <table>
+                <tr>
+                    <th>Indicator</th>
+                    <th>Meaning</th>
+                </tr>
+                <tr>
+                    <td>🟢 Green dot</td>
+                    <td>All files read and quarterly review signed off</td>
+                </tr>
+                <tr>
+                    <td>🔴 Red dot</td>
+                    <td>Unread files pending or missing quarterly review</td>
+                </tr>
+                <tr>
+                    <td>✓ Checkmark</td>
+                    <td>Confirmed/completed</td>
+                </tr>
+                <tr>
+                    <td>⚠️ Warning icon</td>
+                    <td>Requires attention</td>
+                </tr>
+            </table>
+
+            <h3>Buttons & Actions</h3>
+            <table>
+                <tr>
+                    <th>Icon</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>📁</td>
+                    <td>Add files</td>
+                </tr>
+                <tr>
+                    <td>📂</td>
+                    <td>Add folder or open file</td>
+                </tr>
+                <tr>
+                    <td>❌</td>
+                    <td>Delete/remove</td>
+                </tr>
+                <tr>
+                    <td>✓</td>
+                    <td>Confirm/update</td>
+                </tr>
+                <tr>
+                    <td>🔄</td>
+                    <td>Refresh/reload</td>
+                </tr>
+                <tr>
+                    <td>ℹ</td>
+                    <td>Information/About</td>
+                </tr>
+                <tr>
+                    <td>❓</td>
+                    <td>Help</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="section" id="faq">
+            <h2>❓ Frequently Asked Questions</h2>
+
+            <h3>Q: How often does the database save?</h3>
+            <p><strong>A:</strong> Every time you perform an action (add file, mark read, etc.), changes are saved immediately to the database.</p>
+
+            <h3>Q: Can I backup my data?</h3>
+            <p><strong>A:</strong> Yes! Copy the <code>ReadingTracker.db</code> file from your application folder to a secure location.</p>
+
+            <h3>Q: What happens when I delete a crew member?</h3>
+            <p><strong>A:</strong> All their reading records are deleted permanently. The files remain available for other crew members. Consider backing up first!</p>
+
+            <h3>Q: Can crew members be in multiple categories?</h3>
+            <p><strong>A:</strong> No. Each crew member has access to all files in all categories simultaneously.</p>
+
+            <h3>Q: What if I forget the admin password?</h3>
+            <p><strong>A:</strong> You can delete <code>ReadingTracker.db</code> to reset (this will delete all data), or restore from a backup. No backdoor reset available for security.</p>
+
+            <h3>Q: Can the application be used on a network?</h3>
+            <p><strong>A:</strong> The current version is designed for single-user desktop use. Shared network access would require a server-based version.</p>
+
+            <h3>Q: How do quarterly reviews work?</h3>
+            <p><strong>A:</strong> Crew members must sign off on quarterly reviews each quarter (Oct-Dec, Jan-Mar, Apr-Jun, Jul-Sep). Sign-offs automatically reset when a new quarter begins, requiring re-sign-off.</p>
+
+            <h3>Q: What if a crew member hasn't signed off this quarter?</h3>
+            <p><strong>A:</strong> They will appear with a red status indicator. The delinquent report shows all crew members missing current quarter sign-offs.</p>
+        </div>
+
+        <hr>
+
+        <footer>
+            <p>📚 Reading File Tracker User Guide | Version 2.0</p>
+            <p>For support or questions, contact your system administrator.</p>
+        </footer>
+    </div>
+</body>
+</html>
