@@ -20,15 +20,26 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Validate release version
+        shell: pwsh
+        run: |
+          $tag = $env:GITHUB_REF_NAME
+          if ($tag -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+            throw "Release tags must use the format vMAJOR.MINOR.PATCH."
+          }
+          "RELEASE_VERSION=$($tag.Substring(1))" >> $env:GITHUB_ENV
+
       - name: Publish
-        run: dotnet publish Reading_File_Tracking.csproj -c Release -r win-${{ matrix.arch }} --self-contained true -p:PublishSingleFile=true -p:PublishReadyToRun=false -o publish\win-${{ matrix.arch }}
+        shell: pwsh
+        run: |
+          dotnet publish Reading_File_Tracking.csproj -c Release -r win-${{ matrix.arch }} --self-contained true -p:Version=$env:RELEASE_VERSION -p:PublishSingleFile=true -p:PublishReadyToRun=false -o publish\win-${{ matrix.arch }}
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Build installer
         shell: pwsh
         run: |
           choco install innosetup -y --no-progress
-          $version = "${{ github.ref_name }}".TrimStart('v')
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DArch=${{ matrix.arch }}" "/DAppVersion=$version" Reading_File_Tracking.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DArch=${{ matrix.arch }}" "/DAppVersion=$env:RELEASE_VERSION" Reading_File_Tracking.iss
           if ($LASTEXITCODE -ne 0) { exit 1 }
 
       - uses: actions/upload-artifact@v4

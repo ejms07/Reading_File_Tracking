@@ -69,6 +69,10 @@ The main window offers two options:
 | 👥 **Crew View** | View and track crew member reading progress |
 | ⚙️ **Admin Panel** | Manage crew members, files, and settings |
 
+### Checking for updates
+
+On the home screen, open **About** and select **Check for updates**. The app compares its version with the latest published GitHub release. If an update is available, you can open the release page and download the installer; updates are not installed automatically. The check requires an internet connection.
+
 ---
 
 ## 👥 Crew View

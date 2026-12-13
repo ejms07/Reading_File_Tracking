@@ -93,6 +93,8 @@ Perfect for:
 
 ## 🚀 Installation
 
+To check for a newer release, open **About** on the home screen and select **Check for updates**. This requires internet access and opens the release page only if you choose to download an update; installation is manual. Release tags must use `vMAJOR.MINOR.PATCH` so the installer and executable carry the same version.
+
 ### Option 1: Standalone Executable (Recommended)
 
 1. **Download** `Reading_File_Tracking.exe`
