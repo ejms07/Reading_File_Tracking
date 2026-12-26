@@ -36,12 +36,14 @@ Reading File Tracker is a modern desktop application designed to help you manage
 
 ## 🔧 Installation
 
-### Step 1: Download & Install
+### Step 1: Download and extract
 
 1. Open the [latest GitHub Release](https://github.com/ejms07/Reading_File_Tracking/releases/latest)
-2. Download the Windows installer from the release assets
-3. Run the downloaded installer and follow the setup prompts
-4. Launch Reading File Tracker from the Start menu or the desktop shortcut, if one was created
+2. Download the ZIP for your architecture (`win-x64` or `win-arm64`)
+3. Extract all files into a writable folder
+4. Run `Reading_File_Tracking.exe` from that folder
+
+The database is stored next to the executable as `ReadingTracker.db`. Before updating, back it up and close the app; replace the application files without deleting the database. Push builds are also available as artifacts in their GitHub Actions run. Existing releases are unchanged and may contain installers instead of ZIPs.
 
 ### Step 2: First Launch
 
@@ -71,7 +73,7 @@ The main window offers two options:
 
 ### Checking for updates
 
-On the home screen, open **About** and select **Check for updates**. The app compares its version with the latest published GitHub release. If an update is available, you can open the release page and download the installer; updates are not installed automatically. The check requires an internet connection.
+On the home screen, open **About** and select **Check for updates**. The app compares its version with the latest published GitHub release, not push builds. If an update is available, you can open the release page and download the ZIP; updates are not installed automatically. The check requires an internet connection.
 
 ---
 

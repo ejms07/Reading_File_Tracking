@@ -93,19 +93,17 @@ Perfect for:
 
 ## 🚀 Installation
 
-To check for a newer release, open **About** on the home screen and select **Check for updates**. This requires internet access and opens the release page only if you choose to download an update; installation is manual. Release tags must use `vMAJOR.MINOR.PATCH` so the installer and executable carry the same version.
+To check for a newer release, open **About** on the home screen and select **Check for updates**. This requires internet access and opens the latest tagged release, not push builds. Updates are manual. Release tags must use `vMAJOR.MINOR.PATCH` so the executable carries the tagged version.
 
-### Option 1: Standalone Executable (Recommended)
+### Option 1: Portable ZIP (Recommended)
 
-1. **Download** `Reading_File_Tracking.exe`
-2. **Create folder** for the application
-   ```bash
-   mkdir C:\Reading_File_Tracker
-   ```
-3. **Copy** executable to folder
-4. **Double-click** to launch
+1. Download the ZIP for your Windows architecture (`win-x64` or `win-arm64`) from the [latest release](https://github.com/ejms07/Reading_File_Tracking/releases/latest).
+2. Extract all files into a writable folder, such as `C:\Reading_File_Tracker`.
+3. Run `Reading_File_Tracking.exe` from that folder.
 
-✨ That's it! No installation wizard needed.
+No installation wizard or .NET runtime installation is needed. The database is stored as `ReadingTracker.db` next to the executable. When updating, back up that database, close the app, and replace the extracted application files without deleting the database.
+
+Every branch push also produces both ZIPs as artifacts in the corresponding GitHub Actions run. Download the artifact and extract it to access its ZIP. Push builds use the project version, so the update checker cannot distinguish builds with the same version. New tagged releases publish ZIP assets; existing releases are unchanged and may contain installers instead.
 
 ### Option 2: From Repository
 
