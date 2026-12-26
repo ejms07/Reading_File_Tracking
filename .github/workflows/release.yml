@@ -4,6 +4,7 @@ on:
   push:
     branches: ['**']
     tags: ['v*']
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,14 +37,17 @@ jobs:
         run: |
           $versionArgs = @()
           if ($env:RELEASE_VERSION) { $versionArgs += "-p:Version=$env:RELEASE_VERSION" }
-          dotnet publish Reading_File_Tracking.csproj -c Release -r win-${{ matrix.arch }} --self-contained true @versionArgs -p:PublishSingleFile=true -p:PublishReadyToRun=false -o publish\win-${{ matrix.arch }}
+          dotnet publish Reading_File_Tracking.csproj -c Release -r win-${{ matrix.arch }} --self-contained true @versionArgs -p:PublishSingleFile=true -p:PublishReadyToRun=false -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish\win-${{ matrix.arch }}
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (-not (Test-Path "publish\win-${{ matrix.arch }}\Reading_File_Tracker_User_Guide.html")) {
+            throw "Published output is missing Reading_File_Tracker_User_Guide.html"
+          }
 
       - name: Create portable ZIP
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path packages | Out-Null
-          Compress-Archive -Path publish\win-${{ matrix.arch }}\* -DestinationPath packages\Reading_File_Tracker_win-${{ matrix.arch }}.zip -ErrorAction Stop
+          Compress-Archive -Path publish\win-${{ matrix.arch }}\* -DestinationPath packages\Reading_File_Tracking-windows-${{ matrix.arch }}.zip -ErrorAction Stop
 
       - uses: actions/upload-artifact@v4
         with:
