@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -56,7 +56,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.ref_type == 'tag'
+    if: ${{ github.ref_type == 'tag' || github.ref == 'refs/heads/master' }}
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -68,11 +68,36 @@ jobs:
           pattern: portable-*
           merge-multiple: true
 
-      - name: Create release
+      - name: Create or update tag release
+        if: github.ref_type == 'tag'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME" packages/*.zip
-          --repo "${{ github.repository }}"
-          --title "Reading File Tracker $GITHUB_REF_NAME"
-          --generate-notes
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" packages/*.zip --repo "${{ github.repository }}" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" packages/*.zip \
+              --repo "${{ github.repository }}" \
+              --title "Reading File Tracker $GITHUB_REF_NAME" \
+              --generate-notes
+          fi
+
+      - name: Update portable master pre-release
+        if: github.ref == 'refs/heads/master'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view portable-master --repo "${{ github.repository }}" >/dev/null 2>&1; then
+            gh release edit portable-master --repo "${{ github.repository }}" \
+              --title "Portable master builds" \
+              --prerelease \
+              --target master
+          else
+            gh release create portable-master packages/*.zip --repo "${{ github.repository }}" \
+              --title "Portable master builds" \
+              --notes "Portable Windows builds generated from the latest master commit." \
+              --prerelease \
+              --target master
+          fi
+
+          gh release upload portable-master packages/*.zip --repo "${{ github.repository }}" --clobber
