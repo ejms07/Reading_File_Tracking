@@ -22,6 +22,16 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Read application version
+        shell: pwsh
+        run: |
+          [xml]$project = Get-Content Reading_File_Tracking.csproj
+          $version = $project.Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
+          if (-not $version) {
+            throw "Reading_File_Tracking.csproj does not define a Version."
+          }
+          "APP_VERSION=$version" >> $env:GITHUB_ENV
+
       - name: Validate release version
         if: github.ref_type == 'tag'
         shell: pwsh
@@ -47,7 +57,7 @@ jobs:
         shell: pwsh
         run: |
           New-Item -ItemType Directory -Path packages | Out-Null
-          Compress-Archive -Path publish\win-${{ matrix.arch }}\* -DestinationPath packages\Reading_File_Tracking-windows-${{ matrix.arch }}.zip -ErrorAction Stop
+          Compress-Archive -Path publish\win-${{ matrix.arch }}\* -DestinationPath packages\Reading_File_Tracking-$env:APP_VERSION-windows-${{ matrix.arch }}.zip -ErrorAction Stop
 
       - uses: actions/upload-artifact@v4
         with:
