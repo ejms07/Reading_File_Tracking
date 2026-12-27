@@ -21,20 +21,26 @@ namespace Reading_File_Tracking.Views
             CheckUpdatesButton.Content = "Checking...";
             try
             {
-                var result = await new UpdateService().CheckAsync(UpdateService.InstalledVersion);
-                if (result.UpdateAvailable)
+                var result = await new UpdateService().CheckAsync(UpdateService.InstalledVersion, UpdateService.InstalledBuildId);
+                if (result.Status is UpdateStatus.Available or UpdateStatus.DifferentBuild or UpdateStatus.PortableBuild)
                 {
-                    var choice = MessageBox.Show(this,
-                        $"A new version is available.\nInstalled: {result.InstalledVersion}\nLatest: {result.LatestTag}\n\nOpen the release page to download it?",
-                        "Update available", MessageBoxButton.YesNo, MessageBoxImage.Information);
+                    var message = result.Status switch
+                    {
+                        UpdateStatus.PortableBuild => $"Build information is unavailable for this copy or the latest release.\nInstalled: {result.InstalledVersion}\n\nOpen the release page to download the latest build?",
+                        UpdateStatus.DifferentBuild => $"Your copy differs from the latest published portable build.\nInstalled: {result.InstalledVersion}\n\nOpen the release page to download it?",
+                        _ => $"A new version is available.\nInstalled: {result.InstalledVersion}\nLatest: {result.LatestTag}\n\nOpen the release page to download it?"
+                    };
+                    var choice = MessageBox.Show(this, message, "Check for updates",
+                        MessageBoxButton.YesNo, MessageBoxImage.Information);
                     if (choice == MessageBoxResult.Yes)
                         Process.Start(new ProcessStartInfo(UpdateService.ReleasesUrl) { UseShellExecute = true });
                 }
                 else
                 {
-                    MessageBox.Show(this,
-                        $"No update is available.\nInstalled: {result.InstalledVersion}\nLatest release: {result.LatestTag}",
-                        "Check for updates", MessageBoxButton.OK, MessageBoxImage.Information);
+                    var message = result.LatestTag == "portable-master"
+                        ? $"This copy matches the latest published portable build.\nInstalled: {result.InstalledVersion}"
+                        : $"No update is available.\nInstalled: {result.InstalledVersion}\nLatest release: {result.LatestTag}";
+                    MessageBox.Show(this, message, "Check for updates", MessageBoxButton.OK, MessageBoxImage.Information);
                 }
             }
             catch (Exception ex) when (ex is HttpRequestException or TaskCanceledException or JsonException

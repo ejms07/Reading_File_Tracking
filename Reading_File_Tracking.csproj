@@ -22,6 +22,7 @@
     <Compile Remove="Tests\**\*.cs" />
     <Content Include="ArmyAviationTracker_v2.ico" />
     <Content Include="Reading_File_Tracker_User_Guide.html" CopyToOutputDirectory="PreserveNewest" />
+    <AssemblyMetadata Include="PortableBuildId" Value="$(PortableBuildId)" Condition="'$(PortableBuildId)' != ''" />
   </ItemGroup>
 
   <ItemGroup>

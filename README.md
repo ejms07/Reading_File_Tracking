@@ -93,7 +93,7 @@ Perfect for:
 
 ## 🚀 Installation
 
-To check for a newer release, open **About** on the home screen and select **Check for updates**. This requires internet access and opens the latest tagged release, not push builds. Updates are manual. Release tags must use `vMAJOR.MINOR.PATCH` so the executable carries the tagged version.
+To check for updates, open **About** on the home screen and select **Check for updates**. Internet access is required and updates are installed manually. Versioned releases are compared by version; rolling `portable-master` builds are compared by build ID. Older builds without an ID require a manual check. Versioned release tags use `vMAJOR.MINOR.PATCH`.
 
 ### Option 1: Portable ZIP (Recommended)
 
@@ -103,7 +103,7 @@ To check for a newer release, open **About** on the home screen and select **Che
 
 No installation wizard or .NET runtime installation is needed. The database is stored as `ReadingTracker.db` next to the executable. When updating, back up that database, close the app, and replace the extracted application files without deleting the database.
 
-Every branch push also produces both ZIPs as artifacts in the corresponding GitHub Actions run. Download the artifact and extract it to access its ZIP. Push builds use the project version, so the update checker cannot distinguish builds with the same version. New tagged releases publish ZIP assets; existing releases are unchanged and may contain installers instead.
+Every branch push also produces both ZIPs as artifacts in the corresponding GitHub Actions run. Download the artifact and extract it to access its ZIP. Master builds include a build ID for comparison with the rolling release; other branch builds may require a manual check. New tagged releases publish ZIP assets; existing releases are unchanged and may contain installers instead.
 
 ### Option 2: From Repository
 

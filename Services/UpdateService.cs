@@ -20,7 +20,11 @@ namespace Reading_File_Tracking.Services
             typeof(UpdateService).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion
             ?? throw new InvalidOperationException("The installed application version is unavailable.");
 
-        internal async Task<UpdateResult> CheckAsync(string installedVersion)
+        internal static string? InstalledBuildId => typeof(UpdateService).Assembly
+            .GetCustomAttributes<AssemblyMetadataAttribute>()
+            .FirstOrDefault(attribute => attribute.Key == "PortableBuildId")?.Value;
+
+        internal async Task<UpdateResult> CheckAsync(string installedVersion, string? installedBuildId = null)
         {
             var installed = ReleaseVersion.Parse(installedVersion);
             using var response = await _client.GetAsync(ApiUrl);
@@ -32,8 +36,19 @@ namespace Reading_File_Tracking.Services
             if (!json.RootElement.TryGetProperty("tag_name", out var tag) || tag.ValueKind != JsonValueKind.String)
                 throw new InvalidOperationException("GitHub returned a release without a version tag.");
             var latestTag = tag.GetString()!;
+            if (latestTag == "portable-master")
+            {
+                var body = json.RootElement.TryGetProperty("body", out var bodyValue) && bodyValue.ValueKind == JsonValueKind.String
+                    ? bodyValue.GetString() : null;
+                var match = Regex.Match(body ?? "", @"(?m)^Portable build ID: ([0-9]+\.[0-9]+)\r?$", RegexOptions.CultureInvariant);
+                var portableStatus = !match.Success || string.IsNullOrEmpty(installedBuildId) ? UpdateStatus.PortableBuild
+                    : match.Groups[1].Value == installedBuildId ? UpdateStatus.Current : UpdateStatus.DifferentBuild;
+                return new UpdateResult(installedVersion.Split('+')[0], latestTag, portableStatus);
+            }
+
             var latest = ReleaseVersion.Parse(latestTag);
-            return new UpdateResult(installedVersion.Split('+')[0], latestTag, latest.CompareTo(installed) > 0);
+            var status = latest.CompareTo(installed) > 0 ? UpdateStatus.Available : UpdateStatus.Current;
+            return new UpdateResult(installedVersion.Split('+')[0], latestTag, status);
         }
 
         private static HttpClient CreateClient()
@@ -45,7 +60,9 @@ namespace Reading_File_Tracking.Services
         }
     }
 
-    internal record UpdateResult(string InstalledVersion, string LatestTag, bool UpdateAvailable);
+    internal enum UpdateStatus { Available, Current, DifferentBuild, PortableBuild }
+
+    internal record UpdateResult(string InstalledVersion, string LatestTag, UpdateStatus Status);
 
     internal sealed class ReleaseVersion : IComparable<ReleaseVersion>
     {

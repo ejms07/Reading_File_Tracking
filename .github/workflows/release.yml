@@ -47,6 +47,7 @@ jobs:
         run: |
           $versionArgs = @()
           if ($env:RELEASE_VERSION) { $versionArgs += "-p:Version=$env:RELEASE_VERSION" }
+          if ($env:GITHUB_REF -eq 'refs/heads/master') { $versionArgs += "-p:PortableBuildId=$env:GITHUB_RUN_ID.$env:GITHUB_RUN_ATTEMPT" }
           dotnet publish Reading_File_Tracking.csproj -c Release -r win-${{ matrix.arch }} --self-contained true @versionArgs -p:PublishSingleFile=true -p:PublishReadyToRun=false -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o publish\win-${{ matrix.arch }}
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           if (-not (Test-Path "publish\win-${{ matrix.arch }}\Reading_File_Tracker_User_Guide.html")) {
@@ -69,6 +70,9 @@ jobs:
     if: ${{ github.ref_type == 'tag' || github.ref == 'refs/heads/master' }}
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: release-${{ github.ref }}
+      cancel-in-progress: false
     permissions:
       contents: write
     steps:
@@ -97,23 +101,32 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          master_sha=$(gh api 'repos/${{ github.repository }}/commits/master' --jq '.sha')
+          if [ "$master_sha" != "$GITHUB_SHA" ]; then
+            echo "Skipping release for an outdated master build."
+            exit 0
+          fi
+
           if gh release view portable-master --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release edit portable-master --repo "${{ github.repository }}" \
               --title "Portable master builds" \
+              --notes "Portable build update in progress. Please check again later." \
               --latest \
-              --prerelease=false \
-              --target master
+              --prerelease=false
           else
             gh release create portable-master --repo "${{ github.repository }}" \
               --title "Portable master builds" \
-              --notes "Portable Windows builds generated from the latest master commit." \
+              --notes "Portable build update in progress. Please check again later." \
               --latest \
               --prerelease=false \
-              --target master
+              --target "$GITHUB_SHA"
           fi
 
-          for asset in $(gh release view portable-master --repo "${{ github.repository }}" --json assets --jq '.assets[].name' | grep '^Reading_File_Tracking-.*\.zip$'); do
+          assets=$(gh release view portable-master --repo "${{ github.repository }}" --json assets --jq '.assets[].name | select(test("^Reading_File_Tracking-.*\\.zip$"))')
+          for asset in $assets; do
             gh release delete-asset portable-master "$asset" --repo "${{ github.repository }}" --yes
           done
 
           gh release upload portable-master packages/*.zip --repo "${{ github.repository }}" --clobber
+          gh release edit portable-master --repo "${{ github.repository }}" \
+            --notes "$(printf 'Portable Windows builds generated from master.\n\nPortable build ID: %s.%s\nCommit: %s' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA")"

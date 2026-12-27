@@ -73,7 +73,7 @@ The main window offers two options:
 
 ### Checking for updates
 
-On the home screen, open **About** and select **Check for updates**. The app compares its version with the latest published GitHub release, not push builds. If an update is available, you can open the release page and download the ZIP; updates are not installed automatically. The check requires an internet connection.
+On the home screen, open **About** and select **Check for updates**. The app compares version numbers for versioned releases and build IDs for rolling `portable-master` releases. Older copies without build IDs require a manual check. Download and install updates manually. The check requires an internet connection.
 
 ---
 
@@ -526,8 +526,8 @@ For shared use:
 
 ## 🚀 Future Updates
 
-This application is actively maintained. Check for updates:
-- 🔄 Automatic update checking
+This application is actively maintained:
+- 🔄 Manual update checking
 - 📢 Feature request support
 - 🐛 Bug fixes and improvements
 - 🎨 UI/UX enhancements
