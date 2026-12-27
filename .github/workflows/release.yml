@@ -92,7 +92,7 @@ jobs:
               --generate-notes
           fi
 
-      - name: Update portable master pre-release
+      - name: Update portable master Latest release
         if: github.ref == 'refs/heads/master'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -100,14 +100,20 @@ jobs:
           if gh release view portable-master --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release edit portable-master --repo "${{ github.repository }}" \
               --title "Portable master builds" \
-              --prerelease \
+              --latest \
+              --prerelease=false \
               --target master
           else
-            gh release create portable-master packages/*.zip --repo "${{ github.repository }}" \
+            gh release create portable-master --repo "${{ github.repository }}" \
               --title "Portable master builds" \
               --notes "Portable Windows builds generated from the latest master commit." \
-              --prerelease \
+              --latest \
+              --prerelease=false \
               --target master
           fi
+
+          for asset in $(gh release view portable-master --repo "${{ github.repository }}" --json assets --jq '.assets[].name' | grep '^Reading_File_Tracking-.*\.zip$'); do
+            gh release delete-asset portable-master "$asset" --repo "${{ github.repository }}" --yes
+          done
 
           gh release upload portable-master packages/*.zip --repo "${{ github.repository }}" --clobber
