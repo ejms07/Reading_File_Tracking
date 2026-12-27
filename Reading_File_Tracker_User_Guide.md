@@ -73,7 +73,7 @@ The main window offers two options:
 
 ### Checking for updates
 
-On the home screen, open **About** and select **Check for updates**. The app compares version numbers for versioned releases and build IDs for rolling `portable-master` releases. Older copies without build IDs require a manual check. Download and install updates manually. The check requires an internet connection.
+On the home screen, open **About** and select **Check for updates**. The app compares its version with the latest published release. Download and install updates manually. The check requires an internet connection.
 
 ---
 
@@ -486,7 +486,7 @@ For issues or questions:
 | Component | Details |
 |-----------|---------|
 | **App Name** | Reading File Tracker |
-| **Version** | 2.2.1 |
+| **Version** | 2.2.2 |
 | **Platform** | Windows 10+ (64-bit) |
 | **Framework** | .NET 8 |
 | **Database** | SQLite |
@@ -588,7 +588,7 @@ This application is actively maintained:
 ---
 
 **Last Updated**: December 2026  
-**Created for**: Reading File Tracker v2.2.1
+**Created for**: Reading File Tracker v2.2.2
 **Maintained by**: Ernst Martinez
 
 ---

@@ -5,7 +5,7 @@
 [![Windows](https://img.shields.io/badge/Windows-10+-0078D4?logo=windows&logoColor=white)](https://www.microsoft.com/windows)
 [![.NET 8](https://img.shields.io/badge/.NET-8-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Version](https://img.shields.io/badge/Version-2.2.1-green)](https://github.com/ejms07/Reading_File_Tracking/releases/latest)
+[![Version](https://img.shields.io/badge/Version-2.2.2-green)](https://github.com/ejms07/Reading_File_Tracking/releases/latest)
 
 ---
 
@@ -93,7 +93,7 @@ Perfect for:
 
 ## 🚀 Installation
 
-To check for updates, open **About** on the home screen and select **Check for updates**. Internet access is required and updates are installed manually. Versioned releases are compared by version; rolling `portable-master` builds are compared by build ID. Older builds without an ID require a manual check. Versioned release tags use `vMAJOR.MINOR.PATCH`.
+To check for updates, open **About** on the home screen and select **Check for updates**. Internet access is required and updates are installed manually. The app compares version numbers with the latest published release. Release tags use `vMAJOR.MINOR.PATCH`.
 
 ### Option 1: Portable ZIP (Recommended)
 
@@ -103,7 +103,7 @@ To check for updates, open **About** on the home screen and select **Check for u
 
 No installation wizard or .NET runtime installation is needed. The database is stored as `ReadingTracker.db` next to the executable. When updating, back up that database, close the app, and replace the extracted application files without deleting the database.
 
-Every branch push also produces both ZIPs as artifacts in the corresponding GitHub Actions run. Download the artifact and extract it to access its ZIP. Master builds include a build ID for comparison with the rolling release; other branch builds may require a manual check. New tagged releases publish ZIP assets; existing releases are unchanged and may contain installers instead.
+Every branch push also produces both ZIPs as artifacts in the corresponding GitHub Actions run. Download the artifact and extract it to access its ZIP. Only version tags publish releases; branch artifacts with the same version cannot be distinguished by the version check. Older releases may contain installers instead of ZIPs.
 
 ### Option 2: From Repository
 
@@ -616,7 +616,7 @@ If you find this project helpful, please consider:
 
 **Made with ❤️ by Ernesto J. Martinez-Santiago**
 
-*Reading File Tracker v2.2.1 - Modern Compliance Management*
+*Reading File Tracker v2.2.2 - Modern Compliance Management*
 
 [⬆ back to top](#-reading-file-tracker)
 

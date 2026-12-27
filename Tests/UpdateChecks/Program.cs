@@ -33,6 +33,9 @@ static UpdateService Service(HttpStatusCode status, string body) =>
 
 var available = await Service(HttpStatusCode.OK, """{"tag_name":"v2.10.0"}""").CheckAsync("2.9.0+build");
 Assert(available.Status == UpdateStatus.Available && available.InstalledVersion == "2.9.0", "New version was not reported.");
+var version222 = Service(HttpStatusCode.OK, """{"tag_name":"v2.2.2"}""");
+Assert((await version222.CheckAsync("2.2.1")).Status == UpdateStatus.Available, "Version 2.2.2 was not reported as an update.");
+Assert((await version222.CheckAsync("2.2.2")).Status == UpdateStatus.Current, "Version 2.2.2 was not reported as current.");
 var current = await Service(HttpStatusCode.OK, """{"tag_name":"v2.2.1"}""").CheckAsync("2.2.1");
 Assert(current.Status == UpdateStatus.Current, "Current version was incorrectly reported as an update.");
 var newer = await Service(HttpStatusCode.OK, """{"tag_name":"v2.2.1"}""").CheckAsync("3.0.0");

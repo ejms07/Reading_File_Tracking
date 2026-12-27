@@ -40,6 +40,9 @@ jobs:
           if ($tag -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
             throw "Release tags must use the format vMAJOR.MINOR.PATCH."
           }
+          if ($tag.Substring(1) -cne $env:APP_VERSION) {
+            throw "Release tag version must match the project version $env:APP_VERSION."
+          }
           "RELEASE_VERSION=$($tag.Substring(1))" >> $env:GITHUB_ENV
 
       - name: Publish
@@ -67,7 +70,7 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: ${{ github.ref_type == 'tag' || github.ref == 'refs/heads/master' }}
+    if: ${{ github.ref_type == 'tag' }}
     needs: build
     runs-on: ubuntu-latest
     concurrency:
@@ -87,46 +90,29 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+          if [ "$GITHUB_REF_NAME" = 'v2.2.2' ]; then
+            if ! gh release view "$GITHUB_REF_NAME" --repo "${{ github.repository }}" >/dev/null 2>&1; then
+              if gh release view portable-master --repo "${{ github.repository }}" >/dev/null 2>&1; then
+                gh release edit portable-master --repo "${{ github.repository }}" \
+                  --draft --tag "$GITHUB_REF_NAME" --verify-tag \
+                  --title "Reading File Tracker $GITHUB_REF_NAME" \
+                  --notes "Reading File Tracker $GITHUB_REF_NAME portable Windows builds."
+              else
+                gh release create "$GITHUB_REF_NAME" --repo "${{ github.repository }}" \
+                  --draft --verify-tag --title "Reading File Tracker $GITHUB_REF_NAME" --generate-notes
+              fi
+            fi
+            gh release upload "$GITHUB_REF_NAME" packages/*.zip --repo "${{ github.repository }}" --clobber
+            assets=$(gh release view "$GITHUB_REF_NAME" --repo "${{ github.repository }}" --json assets --jq '.assets[].name | select(test("^Reading_File_Tracking-2\\.2\\.1-windows-.*\\.zip$"))')
+            for asset in $assets; do
+              gh release delete-asset "$GITHUB_REF_NAME" "$asset" --repo "${{ github.repository }}" --yes
+            done
+            gh release edit "$GITHUB_REF_NAME" --repo "${{ github.repository }}" --draft=false --latest
+          elif gh release view "$GITHUB_REF_NAME" --repo "${{ github.repository }}" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" packages/*.zip --repo "${{ github.repository }}" --clobber
           else
             gh release create "$GITHUB_REF_NAME" packages/*.zip \
               --repo "${{ github.repository }}" \
               --title "Reading File Tracker $GITHUB_REF_NAME" \
-              --generate-notes
+              --verify-tag --generate-notes
           fi
-
-      - name: Update portable master Latest release
-        if: github.ref == 'refs/heads/master'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          master_sha=$(gh api 'repos/${{ github.repository }}/commits/master' --jq '.sha')
-          if [ "$master_sha" != "$GITHUB_SHA" ]; then
-            echo "Skipping release for an outdated master build."
-            exit 0
-          fi
-
-          if gh release view portable-master --repo "${{ github.repository }}" >/dev/null 2>&1; then
-            gh release edit portable-master --repo "${{ github.repository }}" \
-              --title "Portable master builds" \
-              --notes "Portable build update in progress. Please check again later." \
-              --latest \
-              --prerelease=false
-          else
-            gh release create portable-master --repo "${{ github.repository }}" \
-              --title "Portable master builds" \
-              --notes "Portable build update in progress. Please check again later." \
-              --latest \
-              --prerelease=false \
-              --target "$GITHUB_SHA"
-          fi
-
-          assets=$(gh release view portable-master --repo "${{ github.repository }}" --json assets --jq '.assets[].name | select(test("^Reading_File_Tracking-.*\\.zip$"))')
-          for asset in $assets; do
-            gh release delete-asset portable-master "$asset" --repo "${{ github.repository }}" --yes
-          done
-
-          gh release upload portable-master packages/*.zip --repo "${{ github.repository }}" --clobber
-          gh release edit portable-master --repo "${{ github.repository }}" \
-            --notes "$(printf 'Portable Windows builds generated from master.\n\nPortable build ID: %s.%s\nCommit: %s' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA")"
